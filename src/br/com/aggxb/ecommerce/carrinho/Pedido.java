@@ -40,6 +40,13 @@ public class Pedido implements Precificavel {
     public void adicionarItem(Produto produto, int quantidade) {
         produto.subtrairEstoque(quantidade);
 
+        for (ItemPedido itemPedido : this.listaProdutos) {
+            if (itemPedido.getProduto().equals(produto)) {
+                itemPedido.setQuantidade(itemPedido.getQuantidade() + quantidade);
+                return;
+            }
+        }
+
         ItemPedido itemPedido = new ItemPedido(produto, quantidade);
         this.listaProdutos.add(itemPedido);
     }
